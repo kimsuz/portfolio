@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHN | Artist Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #FAFAF8;
+            --bg-secondary: #F5F5F0;
+            --text-primary: #2C2C2C;
+            --text-secondary: #6B6B6B;
+            --accent: #8B7355;
+            --border: #E8E6E1;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 250, 248, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Pretendard', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-family: 'Pretendard', sans-serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 200;
+            letter-spacing: 0.25em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            width: 1px;
+            height: 40px;
+            background: var(--accent);
+            animation: scroll 2s ease-in-out infinite;
+        }
+
+        @keyframes scroll {
+            0%, 100% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            51% { transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Pretendard', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            color: var(--accent);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        .about-text {
+            font-size: 1.4rem;
+            line-height: 2;
+            color: var(--text-secondary);
+        }
+
+        .about-text strong {
+            color: var(--text-primary);
+            font-weight: 400;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 4rem;
+            background: var(--bg-secondary);
+        }
+
+        .gallery .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 0.8rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            background: var(--border);
+            cursor: pointer;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.6));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            color: white;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 2;
+        }
+
+        .gallery-item:hover .gallery-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-info h3 {
+            font-family: 'Pretendard', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-info p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Placeholder for images */
+        .placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #E8E6E1 0%, #D4D0C8 100%);
+            font-family: 'Pretendard', sans-serif;
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 4rem;
+            text-align: center;
+        }
+
+        .contact .section-title {
+            margin-bottom: 2rem;
+        }
+
+        .contact-text {
+            font-family: 'Pretendard', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        .contact-email {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            padding-bottom: 0.3rem;
+            border-bottom: 1px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .contact-email:hover {
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 4rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .about, .gallery, .contact {
+                padding: 4rem 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">NHN</div>
+        <ul class="nav-links">
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#works">WORKS</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>NHN</h1>
+            <p>Contemporary Artist</p>
+        </div>
+        <div class="scroll-indicator">SCROLL</div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About</h2>
+        <p class="about-text">
+            <strong>빛과 색채의 경계</strong>에서 작업합니다.<br><br>
+            일상의 순간들을 캔버스에 담아, 보이지 않는 감정의 결을 시각화하는 것이 저의 작업입니다.
+            전통적인 회화 기법과 현대적 감성의 조화를 통해,
+            <strong>고요함 속의 울림</strong>을 표현합니다.
+        </p>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="works">
+        <h2 class="section-title">Selected Works</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="placeholder">Artwork 01</div>
+                <div class="gallery-info">
+                    <h3>고요한 새벽</h3>
+                    <p>Oil on Canvas, 2024</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="placeholder">Artwork 02</div>
+                <div class="gallery-info">
+                    <h3>빛의 기억</h3>
+                    <p>Acrylic on Canvas, 2024</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="placeholder">Artwork 03</div>
+                <div class="gallery-info">
+                    <h3>시간의 층위</h3>
+                    <p>Mixed Media, 2023</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="placeholder">Artwork 04</div>
+                <div class="gallery-info">
+                    <h3>무제 #12</h3>
+                    <p>Oil on Canvas, 2023</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="placeholder">Artwork 05</div>
+                <div class="gallery-info">
+                    <h3>경계의 풍경</h3>
+                    <p>Watercolor, 2023</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="placeholder">Artwork 06</div>
+                <div class="gallery-info">
+                    <h3>침묵의 색</h3>
+                    <p>Oil on Canvas, 2022</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="contact-text">작품 문의 및 협업 제안을 환영합니다</p>
+        <a href="mailto:hello@nhn-art.com" class="contact-email">hello@nhn-art.com</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <span>&copy; 2024 NHN. All rights reserved.</span>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Behance</a>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(250, 250, 248, 0.98)';
+            } else {
+                nav.style.background = 'rgba(250, 250, 248, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
